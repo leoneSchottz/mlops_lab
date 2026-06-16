@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: mlops
+      POSTGRES_PASSWORD: mlops
+      POSTGRES_DB: lab
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow
+
+    ports:
+      - "5000:5000"
+
+    command: >
+      mlflow server
+      --host 0.0.0.0
+
+
+volumes:
+  postgres_data:
